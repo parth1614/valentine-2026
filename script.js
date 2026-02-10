@@ -317,11 +317,16 @@ function animate() {
       if (time === 1140) showLyric(2); // "Because it's not my home..." at 0:54
       if (time === 1380) showLyric(3); // "And I'm welcome no more" at 0:58
 
-      // Trigger crash at 1:00 (25 seconds after start = 1500 frames)
-      if (time > 1500) {
-        scene_state = "crash";
+      // Show crash lyric at 1:00
+      if (time === 1500) {
         showLyric(4); // "And if a double-decker bus..." at 1:00
-        truckSpeed = -0.3;
+      }
+
+      // Trigger crash at 1:06 (31 seconds after start = 1860 frames)
+      // This gives truck 8 seconds to reach the car for impact at 1:14
+      if (time > 1860) {
+        scene_state = "crash";
+        truckSpeed = -0.22; // Adjusted speed for precise timing
       }
     } else if (scene_state === "crash") {
       // Move truck towards car (only if loaded)
