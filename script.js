@@ -112,8 +112,12 @@ console.log("Temporary objects created");
 loader.load(
   "car.glb",
   (gltf) => {
+    // Remove temp car
+    scene.remove(carGroup);
+
     carGroup = gltf.scene;
     carGroup.position.set(0, 0, 0);
+    carGroup.rotation.y = Math.PI; // Rotate 180 degrees to face forward
     carGroup.scale.set(1, 1, 1); // Adjust scale if needed
     carGroup.traverse((child) => {
       if (child.isMesh) {
@@ -123,7 +127,7 @@ loader.load(
     });
     scene.add(carGroup);
     modelsLoaded++;
-    console.log("Car loaded");
+    console.log("Car loaded and rotated");
   },
   undefined,
   (error) => {
@@ -135,6 +139,9 @@ loader.load(
 loader.load(
   "man.glb",
   (gltf) => {
+    // Remove temp boy
+    scene.remove(boy);
+
     boy = gltf.scene;
     boy.position.set(-0.4, 0.5, 0.3);
     boy.scale.set(0.5, 0.5, 0.5); // Adjust scale if needed
@@ -157,6 +164,9 @@ loader.load(
 loader.load(
   "woman.glb",
   (gltf) => {
+    // Remove temp girl
+    scene.remove(girl);
+
     girl = gltf.scene;
     girl.position.set(-0.4, 0.5, -0.3);
     girl.scale.set(0.5, 0.5, 0.5); // Adjust scale if needed
@@ -179,8 +189,12 @@ loader.load(
 loader.load(
   "truck.glb",
   (gltf) => {
+    // Remove temp truck
+    scene.remove(truckGroup);
+
     truckGroup = gltf.scene;
     truckGroup.position.set(20, 0, 0);
+    truckGroup.rotation.y = -Math.PI / 2; // Rotate 90 degrees to face left (towards car)
     truckGroup.scale.set(1.5, 1.5, 1.5); // Adjust scale if needed
     truckGroup.traverse((child) => {
       if (child.isMesh) {
